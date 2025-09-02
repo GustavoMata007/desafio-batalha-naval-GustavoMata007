@@ -1,0 +1,74 @@
+(Estrutura do Repositório)
+
+desafio-batalha-naval-GustavoMata007/
+├── src/
+│   └── main.c
+├── README.md
+└── .github/
+    └── workflows/
+        └── c-run.yml
+
+main.c (código do jogo)
+
+#include <stdio.h>
+
+#define TAM 5
+
+int main() {
+    int tabuleiro[TAM][TAM] = {0};
+
+    // Navio horizontal na linha 1, colunas 0 a 2
+    for (int j = 0; j < 3; j++) {
+        tabuleiro[1][j] = 1;
+    }
+
+    // Navio vertical na coluna 3, linhas 2 a 4
+    for (int i = 2; i < 5; i++) {
+        tabuleiro[i][3] = 1;
+    }
+
+    // Exibir coordenadas dos navios
+    printf("Coordenadas dos navios:\n");
+    for (int i = 0; i < TAM; i++) {
+        for (int j = 0; j < TAM; j++) {
+            if (tabuleiro[i][j] == 1) {
+                printf("(%d, %d)\n", i, j);
+            }
+        }
+    }
+
+    return 0;
+}
+
+README.md (documentação)
+
+Desafio Batalha Naval - Gustavo Freitas
+
+(Objetivo)
+
+Simular um tabuleiro 5x5 com dois navios posicionados:
+- Um navio horizontal na linha 1
+- Um navio vertical na coluna 3
+
+(Como compilar e executar)
+
+(Requisitos)
+- GCC instalado
+
+(Passos)
+
+```bash
+gcc -o tabuleiro src/main.c
+./tabuleiro
+
+(Saída esperada)
+
+Coordenadas dos navios:
+(1, 0)
+(1, 1)
+(1, 2)
+(2, 3)
+(3, 3)
+(4, 3)
+
+
